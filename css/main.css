@@ -1,0 +1,93 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background-color: antiquewhite;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    user-select: none;
+}
+body.dark{
+    backdrop-filter: var(rgb(57, 51, 51));
+}
+
+.container {
+    width: 480px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 100px;
+    height: 100px;
+    margin: 10px;
+    border: 2px solid black;
+    border-radius: 7px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+
+    transform-style: preserve-3d;
+    transform: rotateY(180deg);
+    transition: .4s linear;
+    position: relative;
+}
+.front, .back{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+
+}
+.card.show{
+    transform: rotateY(0deg);
+}
+.front i{
+    font-size: 25px;
+}
+.back{
+    transform: rotateY(180deg);
+}
+
+.modal{
+    position: absolute;
+    width: 300px;
+    display: flex;
+    height: 200px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 12px;
+    gap: 20px;
+    display: none;
+
+    button{
+        padding: 10px 25px;
+        border-radius: 15px;
+        background-color: black;
+        color: white;
+        border: none;
+        font-size: 15px;
+    }
+}
+.modal.flex{
+    display: flex;
+}
